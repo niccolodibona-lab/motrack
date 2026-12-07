@@ -1,112 +1,39 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111820">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="MOTRACK">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css">
-  <title>MOTRACK – Il tuo garage digitale</title>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">M</span><span>MOTRACK</span></div>
-      <button class="avatar" id="accountBtn" aria-label="Account">U</button>
-    </header>
-
-    <main>
-      <section id="homeScreen" class="screen active">
-        <div class="welcome">
-          <div class="eyebrow">IL TUO GARAGE DIGITALE</div>
-          <h1>Tutto sotto<br><span>controllo.</span></h1>
-          <p>La storia dei tuoi veicoli, sempre con te.</p>
-        </div>
-        <div class="stats">
-          <article class="stat-card"><span>VEICOLI</span><strong id="vehicleCount">0</strong><small>nel tuo garage</small></article>
-          <article class="stat-card"><span>INTERVENTI</span><strong id="entryCount">0</strong><small>registrati</small></article>
-          <article class="stat-card"><span>SPESE TOTALI</span><strong id="totalCost">€0</strong><small>manutenzione</small></article>
-        </div>
-        <div class="section-heading"><div><span class="eyebrow">PANORAMICA</span><h2>Il tuo garage</h2></div><button class="text-btn" data-go="garageScreen">Vedi tutti</button></div>
-        <div id="homeVehicles" class="vehicle-list"></div>
-        <div class="section-heading"><div><span class="eyebrow">ATTIVITÀ</span><h2>Ultimi interventi</h2></div></div>
-        <div id="recentEntries" class="entry-list"></div>
-      </section>
-
-      <section id="garageScreen" class="screen">
-        <div class="page-head"><span class="eyebrow">I TUOI MEZZI</span><h1>Garage</h1><p>Auto, moto, scooter e furgoni in un unico posto.</p></div>
-        <div id="garageVehicles" class="vehicle-list"></div>
-        <button class="primary-btn wide" id="addVehicleBtn">＋ Aggiungi veicolo</button>
-      </section>
-
-      <section id="historyScreen" class="screen">
-        <div class="page-head"><span class="eyebrow">MANUTENZIONE</span><h1>Storico lavori</h1><p>Tutti gli interventi effettuati sui tuoi veicoli.</p></div>
-        <div class="filter-wrap"><select id="historyFilter"><option value="all">Tutti i veicoli</option></select></div>
-        <div id="allEntries" class="entry-list"></div>
-      </section>
-
-      <section id="documentsScreen" class="screen">
-        <div class="page-head"><span class="eyebrow">ARCHIVIO</span><h1>Documenti</h1><p>Organizza fatture, ricevute e documenti dei tuoi mezzi.</p></div>
-        <div class="empty-card"><div class="empty-icon">▤</div><h3>Archivio documenti</h3><p>La gestione degli allegati e dei PDF sarà attivata nel prossimo aggiornamento.</p></div>
-      </section>
-
-      <section id="profileScreen" class="screen">
-        <div class="page-head"><span class="eyebrow">IMPOSTAZIONI</span><h1>Account</h1><p>Il tuo spazio personale MOTRACK.</p></div>
-        <div class="profile-card"><div class="profile-avatar">U</div><div><strong>Profilo personale</strong><small>Uso personale · iCloud Drive per i backup</small></div><span class="status-pill pending">Da configurare</span></div>
-        <div class="settings-card">
-          <div class="setting-row"><div><strong>Archivio su questo iPhone</strong><small>Salvataggio locale attivo in questo browser</small></div><span class="status-pill ok">Attivo</span></div>
-          <div class="setting-row"><div><strong>Backup iCloud Drive</strong><small>Salva una copia nell'app File, scegliendo iCloud Drive</small></div><span class="status-pill pending">Manuale</span></div>
-          <button class="primary-btn wide" id="icloudBackupBtn">☁ Salva backup su iCloud Drive</button>
-          <button class="secondary-btn" id="exportBtn">Esporta backup dati (JSON)</button>
-          <label class="secondary-btn file-label">Importa backup JSON<input type="file" id="importFile" accept="application/json"></label>
-          <p class="fine-print">I dati vengono conservati in questo browser. Per creare una copia su iCloud Drive, tocca “Salva backup su iCloud Drive” e nel pannello Condividi scegli “Salva su File” → “iCloud Drive”. Per ripristinare, scegli “Importa backup JSON” e seleziona il file da iCloud Drive. Questa procedura è manuale: non è una sincronizzazione automatica. Conserva più copie di backup.</p>
-        </div>
-      </section>
-    </main>
-
-    <nav class="tabbar">
-      <button class="tab active" data-tab="homeScreen"><span>⌂</span><small>Home</small></button>
-      <button class="tab" data-tab="garageScreen"><span>▣</span><small>Garage</small></button>
-      <button class="tab" data-tab="historyScreen"><span>↻</span><small>Lavori</small></button>
-      <button class="tab" data-tab="documentsScreen"><span>▤</span><small>Documenti</small></button>
-      <button class="tab" data-tab="profileScreen"><span>◎</span><small>Account</small></button>
-    </nav>
-  </div>
-
-  <dialog id="vehicleDialog" class="modal">
-    <form id="vehicleForm">
-      <div class="modal-head"><div><span class="eyebrow">NUOVO ELEMENTO</span><h2>Aggiungi veicolo</h2></div><button type="button" class="close-btn" data-close="vehicleDialog">×</button></div>
-      <label>Tipo di veicolo<select name="kind"><option>Auto</option><option>Moto</option><option>Scooter</option><option>Furgone</option></select></label>
-      <div class="two-col"><label>Marca<input name="make" required placeholder="Es. BMW"></label><label>Modello<input name="model" required placeholder="Es. Serie 3"></label></div>
-      <label>Anno<input name="year" type="number" inputmode="numeric" placeholder="2022"></label>
-      <label>Targa<input name="plate" autocapitalize="characters" placeholder="AB123CD"></label>
-      <label>Numero telaio (VIN)<input name="vin" autocapitalize="characters" placeholder="Numero telaio"></label>
-      <div class="two-col"><label>Chilometraggio<input name="km" type="number" inputmode="numeric" min="0" placeholder="45000"></label><label>Cilindrata / motore<input name="engine" placeholder="2.0 diesel"></label></div>
-      <label>Fotografia<input name="photo" type="file" accept="image/*"></label>
-      <button class="primary-btn wide" type="submit">Salva veicolo</button>
-    </form>
-  </dialog>
-
-  <dialog id="entryDialog" class="modal">
-    <form id="entryForm">
-      <div class="modal-head"><div><span class="eyebrow">STORICO MANUTENZIONE</span><h2>Registra intervento</h2></div><button type="button" class="close-btn" data-close="entryDialog">×</button></div>
-      <label>Veicolo<select name="vehicleId" id="entryVehicle" required></select></label>
-      <label>Tipo di lavoro<select name="kind"><option>Tagliando</option><option>Riparazione</option><option>Pneumatici</option><option>Freni</option><option>Revisione</option><option>Modifica</option><option>Altro</option></select></label>
-      <label>Descrizione<input name="title" required placeholder="Es. Cambio olio e filtri"></label>
-      <div class="two-col"><label>Data<input name="date" type="date" required></label><label>Chilometri<input name="km" type="number" min="0" inputmode="numeric" required></label></div>
-      <label>Costo (€)<input name="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="150,00"></label>
-      <label>Officina / meccanico<input name="workshop" placeholder="Nome officina"></label>
-      <label>Note<textarea name="notes" rows="3" placeholder="Dettagli aggiuntivi..."></textarea></label>
-      <button class="primary-btn wide" type="submit">Salva intervento</button>
-    </form>
-  </dialog>
-
-  <dialog id="detailDialog" class="modal"><div id="detailContent"></div></dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1117"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOTRACK"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>MOTRACK</title><style>
+:root{--bg:#0c1117;--p:#151e28;--p2:#1d2935;--line:#293846;--t:#f4f6f8;--m:#94a2af;--o:#ff8138;--g:#55c995;--r:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 100px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;position:sticky;top:0;background:#0c1117ed;z-index:3;border-bottom:1px solid #ffffff0c}.brand{display:flex;align-items:center;gap:12px;letter-spacing:3px;font-weight:800}.mark{background:var(--o);color:#111820;border-radius:14px;width:43px;height:43px;display:grid;place-items:center;font-size:25px}.avatar{background:#1d2b38;color:var(--o);border:1px solid var(--line);border-radius:50%;width:40px;height:40px}main{max-width:720px;margin:auto;padding:28px 18px}.screen{display:none}.screen.on{display:block}.ey{color:var(--o);font-size:11px;letter-spacing:2px;font-weight:800;margin:8px 0 12px}h1{font-size:clamp(43px,11vw,62px);line-height:.98;letter-spacing:-2px;margin:0 0 12px}h1 em{color:var(--o);font-style:normal}h2{font-size:26px;margin:0}h3{font-size:17px;margin:0 0 6px}.sub{color:var(--m);line-height:1.5;margin:0 0 25px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:25px 0 38px}.stat,.card,.panel,.empty{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:15px}.stat small{font-size:9px;letter-spacing:1px;color:var(--m);font-weight:800}.stat strong{display:block;font-size:clamp(20px,6vw,30px);margin:9px 0 3px;white-space:nowrap}.stat span{font-size:10px;color:var(--m)}.head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.head .ey{margin:0 0 6px}.link{background:none;border:0;color:var(--o);font-weight:700}.list{display:grid;gap:11px}.vehicle{display:flex;gap:13px;align-items:center}.photo,.symbol{width:70px;height:70px;flex-shrink:0;border-radius:14px;object-fit:cover;background:#22303d;display:grid;place-items:center;font-size:30px;color:var(--o)}.grow{flex:1;min-width:0}.muted{color:var(--m);font-size:12px;line-height:1.5;margin:4px 0}.tag{display:inline-block;background:#293846;color:#cbd5dd;padding:4px 8px;border-radius:20px;font-size:10px;margin-top:5px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.btn,.primary,.secondary,.danger{border:0;border-radius:12px;padding:11px 13px;font-weight:750}.primary{background:var(--o);color:#111820}.secondary,.btn{background:var(--p2);border:1px solid var(--line);color:var(--t)}.danger{background:#41262c;color:#ffaaaa}.wide{width:100%;margin-top:12px}.toolbar{display:flex;gap:9px;margin:18px 0}.toolbar input{flex:1;min-width:0}input,select,textarea{width:100%;background:#101820;border:1px solid #354655;border-radius:11px;color:var(--t);padding:12px;font:inherit;font-size:14px}label{display:grid;gap:6px;color:#cbd4dc;font-size:12px;font-weight:700}.empty{text-align:center;color:var(--m);padding:26px}.empty b{display:block;color:var(--t);font-size:18px;margin:8px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:4;background:#121a23f5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 3px calc(9px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#82909d;font-size:10px;font-weight:700;display:grid;gap:3px;justify-items:center}.nav span{font-size:22px}.nav .sel{color:var(--o)}.panel{margin:13px 0;padding:19px}.profile{display:flex;align-items:center;gap:12px}.pill{margin-left:auto;background:#173b31;color:var(--g);border-radius:20px;padding:7px 10px;font-size:11px}.hint{font-size:12px;color:var(--m);line-height:1.55}.row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.row span{color:var(--m)}dialog{width:min(94vw,540px);max-height:88vh;overflow:auto;background:var(--bg);color:var(--t);border:1px solid var(--line);border-radius:20px;padding:0}dialog::backdrop{background:#000b}.form{padding:20px;display:grid;gap:12px}.dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.close{background:var(--p2);color:white;border:0;border-radius:50%;width:36px;height:36px;font-size:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.due{border-left:4px solid var(--o)}.over{border-left-color:var(--r)}.date{color:var(--o);font-size:11px;font-weight:800}.cost{font-size:17px;font-weight:800}.filelabel{text-align:center;display:block;background:var(--p2);padding:14px;border-radius:12px}.filelabel input{display:none}#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#293846;padding:12px 18px;border-radius:25px;opacity:0;z-index:8;transition:.2s;white-space:nowrap}#toast.show{opacity:1}@media(max-width:360px){.stat{padding:10px 7px}.stat small{font-size:8px}.two{gap:6px}}
+</style></head><body>
+<header class="top"><div class="brand"><span class="mark">M</span>MOTRACK</div><button class="avatar" data-tab="account">M</button></header>
+<main>
+<section class="screen on" id="home"><p class="ey">IL TUO GARAGE, SOTTO CONTROLLO</p><h1>Tutto sotto<br><em>controllo.</em></h1><p class="sub">La storia dei tuoi veicoli, sempre con te.</p><div class="stats"><div class="stat"><small>VEICOLI</small><strong id="sv">0</strong><span>nel garage</span></div><div class="stat"><small>INTERVENTI</small><strong id="sw">0</strong><span>registrati</span></div><div class="stat"><small>SPESE TOTALI</small><strong id="sc">0 €</strong><span>manutenzione</span></div></div><div class="head"><div><p class="ey">PANORAMICA</p><h2>Il tuo garage</h2></div><button class="link" data-tab="garage">Vedi tutti</button></div><div id="homecars" class="list"></div><div class="head"><div><p class="ey">PROMEMORIA</p><h2>Prossime scadenze</h2></div><button class="link" data-tab="docs">Vedi tutte</button></div><div id="homedocs" class="list"></div><button class="primary wide" onclick="vehicleOpen()">＋ Aggiungi veicolo</button></section>
+<section class="screen" id="garage"><p class="ey">I TUOI MEZZI</p><h1>Garage</h1><p class="sub">Tutti i veicoli in un unico posto.</p><div class="toolbar"><input id="search" placeholder="Cerca targa, marca o modello"><button class="primary" onclick="vehicleOpen()">＋ Aggiungi</button></div><div id="cars" class="list"></div></section>
+<section class="screen" id="works"><p class="ey">TAGLIANDI E RIPARAZIONI</p><h1>Lavori</h1><p class="sub">Lo storico completo degli interventi.</p><div class="toolbar"><select id="wf"><option value="">Tutti i veicoli</option></select><button class="primary" onclick="workOpen()">＋ Registra</button></div><div id="workslist" class="list"></div></section>
+<section class="screen" id="docs"><p class="ey">PROMEMORIA</p><h1>Documenti</h1><p class="sub">Scadenze da non dimenticare.</p><div class="toolbar"><select id="df"><option value="">Tutti i veicoli</option></select><button class="primary" onclick="docOpen()">＋ Aggiungi</button></div><div id="docslist" class="list"></div></section>
+<section class="screen" id="account"><p class="ey">IMPOSTAZIONI</p><h1>Account</h1><p class="sub">Il tuo spazio personale MOTRACK.</p><div class="panel profile"><div class="mark">M</div><div><b>Profilo personale</b><p class="muted">Dati salvati su questo iPhone</p></div><span class="pill">Locale</span></div><div class="panel"><h3>Salvataggio e sicurezza</h3><p class="hint">I dati restano nel browser di questo dispositivo. Esporta regolarmente una copia e salvala nell'app File o su iCloud Drive.</p><button class="primary wide" onclick="backup()">Esporta copia di sicurezza</button><label class="filelabel wide">Importa copia di sicurezza<input id="restore" type="file" accept="application/json"></label><button class="secondary wide" onclick="print()">Stampa / salva riepilogo</button></div><div class="panel"><h3>Informazioni</h3><div class="row"><span>Versione</span><b>1.1 · MOTRACK</b></div><div class="row"><span>Modalità</span><b>Offline / dispositivo</b></div><div class="row"><span>Valuta</span><b>Euro (€)</b></div><button class="danger wide" onclick="clearAll()">Cancella tutti i dati</button></div></section>
+</main><nav class="nav"><button class="sel" data-tab="home"><span>⌂</span>Home</button><button data-tab="garage"><span>▣</span>Garage</button><button data-tab="works"><span>↻</span>Lavori</button><button data-tab="docs"><span>▤</span>Documenti</button><button data-tab="account"><span>◎</span>Account</button></nav>
+<dialog id="vd"><form id="vf" class="form"><div class="dlghead"><div><p class="ey">IL TUO MEZZO</p><h2 id="vtitle">Nuovo veicolo</h2></div><button type="button" class="close" onclick="$("#vd").close()">×</button></div><input type="hidden" id="vid"><label>Tipo<select id="vk"><option>Auto</option><option>Moto</option><option>Scooter</option><option>Furgone</option><option>Altro</option></select></label><div class="two"><label>Marca<input id="vm" required placeholder="Fiat"></label><label>Modello<input id="vmodel" required placeholder="Panda"></label></div><div class="two"><label>Anno<input id="vy" type="number" placeholder="2020"></label><label>Chilometraggio<input id="vkm" type="number" min="0"></label></div><div class="two"><label>Targa<input id="vp" placeholder="AB123CD"></label><label>Numero telaio (VIN)<input id="vvin"></label></div><label>Motorizzazione<input id="ve" placeholder="1.6 diesel / 125 cc"></label><label>Note<textarea id="vn" rows="2"></textarea></label><label>Foto<input id="vphoto" type="file" accept="image/*"></label><div id="preview"></div><button class="primary wide">Salva veicolo</button></form></dialog>
+<dialog id="wd"><form id="wform" class="form"><div class="dlghead"><div><p class="ey">MANUTENZIONE</p><h2>Registra intervento</h2></div><button type="button" class="close" onclick="$("#wd").close()">×</button></div><label>Veicolo<select id="wv" required></select></label><label>Tipo<select id="wt"><option>Tagliando</option><option>Cambio olio</option><option>Freni</option><option>Pneumatici</option><option>Distribuzione</option><option>Riparazione</option><option>Revisione</option><option>Altro</option></select></label><label>Descrizione<input id="wdesc"></label><div class="two"><label>Data<input id="wdate" type="date" required></label><label>Chilometri<input id="wkm" type="number"></label></div><div class="two"><label>Costo (€)<input id="wc" type="number" min="0" step=".01"></label><label>Officina<input id="ws"></label></div><label>Note<textarea id="wn" rows="2"></textarea></label><button class="primary wide">Salva intervento</button></form></dialog>
+<dialog id="dd"><form id="dform" class="form"><div class="dlghead"><div><p class="ey">SCADENZA</p><h2>Nuovo promemoria</h2></div><button type="button" class="close" onclick="$("#dd").close()">×</button></div><label>Veicolo<select id="dv" required></select></label><label>Tipo<select id="dt"><option>Assicurazione</option><option>Revisione</option><option>Bollo</option><option>Altro</option></select></label><label>Descrizione<input id="dtext"></label><div class="two"><label>Scadenza<input id="ddate" type="date" required></label><label>Importo (€)<input id="dcost" type="number" min="0" step=".01"></label></div><label>Note<textarea id="dn" rows="2"></textarea></label><button class="primary wide">Salva promemoria</button></form></dialog><div id="toast"></div>
+<script>
+const KEY="motrack.v1.data",blank=()=>({vehicles:[],works:[],docs:[]});let data;try{data=JSON.parse(localStorage.getItem(KEY))||blank()}catch{data=blank()}let photo="";
+const $=s=>document.querySelector(s),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(+n||0),safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),veh=i=>data.vehicles.find(v=>v.id===i),name=v=>[v.make,v.model].filter(Boolean).join(" "),fmt=d=>d?d.split("-").reverse().join("/"):"—",ico=k=>({Auto:"🚗",Moto:"🏍️",Scooter:"🛵",Furgone:"🚐"})[k]||"🚘";
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function msg(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}function empty(a,b){return `<div class="empty">⌁<b>${a}</b>${b}</div>`}
+function car(v){return `<article class="card vehicle">${v.photo?`<img class="photo" src="${v.photo}">`:`<div class="symbol">${ico(v.kind)}</div>`}<div class="grow"><h3>${safe(name(v))}</h3><p class="muted">${safe(v.plate||"Targa non inserita")} · ${safe(v.year||"Anno n.d.")}</p><p class="muted">${(+v.km||0).toLocaleString("it-IT")} km · ${safe(v.engine||v.kind)}</p><span class="tag">${safe(v.kind)}</span><div class="actions"><button class="btn" onclick="vehicleOpen('${v.id}')">Modifica</button><button class="btn" onclick="workOpen('${v.id}')">＋ Intervento</button><button class="btn" onclick="details('${v.id}')">Dettagli</button></div></div></article>`}
+function workCard(w){let v=veh(w.vehicleId);return `<article class="card"><span class="date">${fmt(w.date)} · ${safe(w.type)}</span><h3 style="margin-top:7px">${safe(w.desc||w.type)}</h3><p class="muted">${safe(v?name(v):"Veicolo")} · ${(+w.km||0).toLocaleString("it-IT")} km ${w.shop?"· "+safe(w.shop):""}</p><div class="actions"><b class="cost">${money(w.cost)}</b><button class="btn" onclick="del('works','${w.id}')">Elimina</button></div></article>`}
+function docCard(d){let v=veh(d.vehicleId),days=Math.ceil((new Date(d.date+"T23:59:59")-new Date())/86400000);return `<article class="card due ${days<0?"over":""}"><span class="date">${days<0?"SCADUTA":days===0?"SCADE OGGI":"TRA "+days+" GIORNI"} · ${fmt(d.date)}</span><h3 style="margin-top:7px">${safe(d.desc||d.type)}</h3><p class="muted">${safe(d.type)} · ${safe(v?name(v):"Veicolo")}</p>${d.cost?`<b>${money(d.cost)}</b>`:""}<div class="actions"><button class="btn" onclick="del('docs','${d.id}')">Elimina</button></div></article>`}
+function options(){let s=data.vehicles.map(v=>`<option value="${v.id}">${safe(name(v))} ${v.plate?"· "+safe(v.plate):""}</option>`).join("");["#wv","#dv","#wf","#df"].forEach(x=>{let old=$(x).value;$(x).innerHTML=(x==="#wf"||x==="#df"?'<option value="">Tutti i veicoli</option>':"")+s;$(x).value=old})}
+function render(){options();$("#sv").textContent=data.vehicles.length;$("#sw").textContent=data.works.length;$("#sc").textContent=money(data.works.reduce((a,w)=>a+(+w.cost||0),0));$("#homecars").innerHTML=data.vehicles.length?data.vehicles.slice(0,3).map(car).join(""):empty("Nessun veicolo","Aggiungi il tuo primo mezzo dal Garage.");let docs=[...data.docs].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);$("#homedocs").innerHTML=docs.length?docs.map(docCard).join(""):empty("Nessuna scadenza","Aggiungi un promemoria per assicurazione, revisione o bollo.");let q=$("#search").value.toLowerCase(),cars=data.vehicles.filter(v=>[v.make,v.model,v.plate,v.vin].join(" ").toLowerCase().includes(q));$("#cars").innerHTML=cars.length?cars.map(car).join(""):empty("Garage vuoto","Tocca Aggiungi per registrare un veicolo.");let wf=$("#wf").value,works=[...data.works].filter(w=>!wf||w.vehicleId===wf).sort((a,b)=>b.date.localeCompare(a.date));$("#workslist").innerHTML=works.length?works.map(workCard).join(""):empty("Nessun intervento","Registra tagliandi, riparazioni e manutenzioni.");let df=$("#df").value,ds=[...data.docs].filter(d=>!df||d.vehicleId===df).sort((a,b)=>a.date.localeCompare(b.date));$("#docslist").innerHTML=ds.length?ds.map(docCard).join(""):empty("Nessun promemoria","Aggiungi le prossime scadenze.") }
+function tab(t){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("sel",b.dataset.tab===t));scrollTo(0,0)}document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function vehicleOpen(key){$("#vf").reset();let v=veh(key);$("#vid").value=v?.id||"";$("#vtitle").textContent=v?"Modifica veicolo":"Nuovo veicolo";photo=v?.photo||"";["vk","vm","vmodel","vy","vkm","vp","vvin","ve","vn"].forEach((x,i)=>$( "#"+x).value=v?[v.kind,v.make,v.model,v.year,v.km,v.plate,v.vin,v.engine,v.notes][i]||"":(["Auto"])[0]&&({vk:"Auto"}[x]||""));$("#preview").innerHTML=photo?`<img src="${photo}" style="max-width:100%;max-height:110px">`:"";$("#vd").showModal()}
+$("#vphoto").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);$("#preview").innerHTML=`<img src="${photo}" style="max-width:100%;max-height:110px">`};im.src=r.result};r.readAsDataURL(f)};
+$("#vf").onsubmit=e=>{e.preventDefault();let key=$("#vid").value,v={id:key||id(),kind:$("#vk").value,make:$("#vm").value.trim(),model:$("#vmodel").value.trim(),year:$("#vy").value,km:$("#vkm").value,plate:$("#vp").value.toUpperCase().trim(),vin:$("#vvin").value.toUpperCase().trim(),engine:$("#ve").value,notes:$("#vn").value,photo};if(key)data.vehicles=data.vehicles.map(x=>x.id===key?v:x);else data.vehicles.push(v);$("#vd").close();save();msg("Veicolo salvato")};
+function workOpen(vehicleId){if(!data.vehicles.length)return msg("Aggiungi prima un veicolo");$("#wform").reset();options();if(vehicleId)$("#wv").value=vehicleId;$("#wdate").value=new Date().toISOString().slice(0,10);$("#wd").showModal()}
+$("#wform").onsubmit=e=>{e.preventDefault();let w={id:id(),vehicleId:$("#wv").value,type:$("#wt").value,desc:$("#wdesc").value,date:$("#wdate").value,km:$("#wkm").value,cost:$("#wc").value,shop:$("#ws").value,notes:$("#wn").value};data.works.push(w);let v=veh(w.vehicleId);if(v&&+w.km>+v.km)v.km=w.km;$("#wd").close();save();msg("Intervento registrato")};
+function docOpen(){if(!data.vehicles.length)return msg("Aggiungi prima un veicolo");$("#dform").reset();options();$("#ddate").value=new Date().toISOString().slice(0,10);$("#dd").showModal()}
+$("#dform").onsubmit=e=>{e.preventDefault();data.docs.push({id:id(),vehicleId:$("#dv").value,type:$("#dt").value,desc:$("#dtext").value,date:$("#ddate").value,cost:$("#dcost").value,notes:$("#dn").value});$("#dd").close();save();msg("Promemoria salvato")};
+function del(group,key){if(!confirm("Vuoi eliminare questo elemento?"))return;data[group]=data[group].filter(x=>x.id!==key);save()}
+function details(key){let v=veh(key),ws=data.works.filter(w=>w.vehicleId===key).sort((a,b)=>b.date.localeCompare(a.date));let txt=name(v)+"\\n"+(v.plate||"Targa non inserita")+"\\n"+(v.year||"Anno n.d.")+" · "+(+v.km||0).toLocaleString("it-IT")+" km\\nTelaio: "+(v.vin||"—")+"\\nMotore: "+(v.engine||"—")+"\\n\\nStorico interventi:\\n"+(ws.length?ws.map(w=>fmt(w.date)+" · "+w.type+" · "+money(w.cost)).join("\\n"):"Nessun intervento registrato");alert(txt)}
+function backup(){let blob=new Blob([JSON.stringify({app:"MOTRACK",version:1,data},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="MOTRACK-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);msg("Backup pronto")}
+$("#restore").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let o=JSON.parse(await f.text()),d=o.data||o;if(!Array.isArray(d.vehicles)||!Array.isArray(d.works)||!Array.isArray(d.docs))throw 0;if(!confirm("Il backup sostituirà i dati attuali. Continuare?"))return;data=d;save();msg("Backup ripristinato")}catch{alert("File di backup non valido")}e.target.value=""};
+function clearAll(){if(confirm("Cancellare tutti i dati? Esporta prima un backup per conservarli.")){data=blank();save();msg("Dati cancellati")}}
+$("#search").oninput=render;$("#wf").onchange=render;$("#df").onchange=render;
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});render();
+</script></body></html>
