@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MOTRACK">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>MOTRACK – Il tuo garage digitale</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><span>MOTRACK</span></div>
+      <button class="avatar" id="accountBtn" aria-label="Account">U</button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="welcome">
+          <div class="eyebrow">IL TUO GARAGE DIGITALE</div>
+          <h1>Tutto sotto<br><span>controllo.</span></h1>
+          <p>La storia dei tuoi veicoli, sempre con te.</p>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><span>VEICOLI</span><strong id="vehicleCount">0</strong><small>nel tuo garage</small></article>
+          <article class="stat-card"><span>INTERVENTI</span><strong id="entryCount">0</strong><small>registrati</small></article>
+          <article class="stat-card"><span>SPESE TOTALI</span><strong id="totalCost">€0</strong><small>manutenzione</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PANORAMICA</span><h2>Il tuo garage</h2></div><button class="text-btn" data-go="garageScreen">Vedi tutti</button></div>
+        <div id="homeVehicles" class="vehicle-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">ATTIVITÀ</span><h2>Ultimi interventi</h2></div></div>
+        <div id="recentEntries" class="entry-list"></div>
+      </section>
+
+      <section id="garageScreen" class="screen">
+        <div class="page-head"><span class="eyebrow">I TUOI MEZZI</span><h1>Garage</h1><p>Auto, moto, scooter e furgoni in un unico posto.</p></div>
+        <div id="garageVehicles" class="vehicle-list"></div>
+        <button class="primary-btn wide" id="addVehicleBtn">＋ Aggiungi veicolo</button>
+      </section>
+
+      <section id="historyScreen" class="screen">
+        <div class="page-head"><span class="eyebrow">MANUTENZIONE</span><h1>Storico lavori</h1><p>Tutti gli interventi effettuati sui tuoi veicoli.</p></div>
+        <div class="filter-wrap"><select id="historyFilter"><option value="all">Tutti i veicoli</option></select></div>
+        <div id="allEntries" class="entry-list"></div>
+      </section>
+
+      <section id="documentsScreen" class="screen">
+        <div class="page-head"><span class="eyebrow">ARCHIVIO</span><h1>Documenti</h1><p>Organizza fatture, ricevute e documenti dei tuoi mezzi.</p></div>
+        <div class="empty-card"><div class="empty-icon">▤</div><h3>Archivio documenti</h3><p>La gestione degli allegati e dei PDF sarà attivata nel prossimo aggiornamento.</p></div>
+      </section>
+
+      <section id="profileScreen" class="screen">
+        <div class="page-head"><span class="eyebrow">IMPOSTAZIONI</span><h1>Account</h1><p>Il tuo spazio personale MOTRACK.</p></div>
+        <div class="profile-card"><div class="profile-avatar">U</div><div><strong>Profilo personale</strong><small>Uso personale · iCloud Drive per i backup</small></div><span class="status-pill pending">Da configurare</span></div>
+        <div class="settings-card">
+          <div class="setting-row"><div><strong>Archivio su questo iPhone</strong><small>Salvataggio locale attivo in questo browser</small></div><span class="status-pill ok">Attivo</span></div>
+          <div class="setting-row"><div><strong>Backup iCloud Drive</strong><small>Salva una copia nell'app File, scegliendo iCloud Drive</small></div><span class="status-pill pending">Manuale</span></div>
+          <button class="primary-btn wide" id="icloudBackupBtn">☁ Salva backup su iCloud Drive</button>
+          <button class="secondary-btn" id="exportBtn">Esporta backup dati (JSON)</button>
+          <label class="secondary-btn file-label">Importa backup JSON<input type="file" id="importFile" accept="application/json"></label>
+          <p class="fine-print">I dati vengono conservati in questo browser. Per creare una copia su iCloud Drive, tocca “Salva backup su iCloud Drive” e nel pannello Condividi scegli “Salva su File” → “iCloud Drive”. Per ripristinare, scegli “Importa backup JSON” e seleziona il file da iCloud Drive. Questa procedura è manuale: non è una sincronizzazione automatica. Conserva più copie di backup.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="homeScreen"><span>⌂</span><small>Home</small></button>
+      <button class="tab" data-tab="garageScreen"><span>▣</span><small>Garage</small></button>
+      <button class="tab" data-tab="historyScreen"><span>↻</span><small>Lavori</small></button>
+      <button class="tab" data-tab="documentsScreen"><span>▤</span><small>Documenti</small></button>
+      <button class="tab" data-tab="profileScreen"><span>◎</span><small>Account</small></button>
+    </nav>
+  </div>
+
+  <dialog id="vehicleDialog" class="modal">
+    <form id="vehicleForm">
+      <div class="modal-head"><div><span class="eyebrow">NUOVO ELEMENTO</span><h2>Aggiungi veicolo</h2></div><button type="button" class="close-btn" data-close="vehicleDialog">×</button></div>
+      <label>Tipo di veicolo<select name="kind"><option>Auto</option><option>Moto</option><option>Scooter</option><option>Furgone</option></select></label>
+      <div class="two-col"><label>Marca<input name="make" required placeholder="Es. BMW"></label><label>Modello<input name="model" required placeholder="Es. Serie 3"></label></div>
+      <label>Anno<input name="year" type="number" inputmode="numeric" placeholder="2022"></label>
+      <label>Targa<input name="plate" autocapitalize="characters" placeholder="AB123CD"></label>
+      <label>Numero telaio (VIN)<input name="vin" autocapitalize="characters" placeholder="Numero telaio"></label>
+      <div class="two-col"><label>Chilometraggio<input name="km" type="number" inputmode="numeric" min="0" placeholder="45000"></label><label>Cilindrata / motore<input name="engine" placeholder="2.0 diesel"></label></div>
+      <label>Fotografia<input name="photo" type="file" accept="image/*"></label>
+      <button class="primary-btn wide" type="submit">Salva veicolo</button>
+    </form>
+  </dialog>
+
+  <dialog id="entryDialog" class="modal">
+    <form id="entryForm">
+      <div class="modal-head"><div><span class="eyebrow">STORICO MANUTENZIONE</span><h2>Registra intervento</h2></div><button type="button" class="close-btn" data-close="entryDialog">×</button></div>
+      <label>Veicolo<select name="vehicleId" id="entryVehicle" required></select></label>
+      <label>Tipo di lavoro<select name="kind"><option>Tagliando</option><option>Riparazione</option><option>Pneumatici</option><option>Freni</option><option>Revisione</option><option>Modifica</option><option>Altro</option></select></label>
+      <label>Descrizione<input name="title" required placeholder="Es. Cambio olio e filtri"></label>
+      <div class="two-col"><label>Data<input name="date" type="date" required></label><label>Chilometri<input name="km" type="number" min="0" inputmode="numeric" required></label></div>
+      <label>Costo (€)<input name="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="150,00"></label>
+      <label>Officina / meccanico<input name="workshop" placeholder="Nome officina"></label>
+      <label>Note<textarea name="notes" rows="3" placeholder="Dettagli aggiuntivi..."></textarea></label>
+      <button class="primary-btn wide" type="submit">Salva intervento</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal"><div id="detailContent"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
